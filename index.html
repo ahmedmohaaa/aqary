@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<!-- أضف هذا داخل <head> قبل </head> -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منصة عقاري بلس</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif;}
+body, html{height:100%;overflow-x:hidden;}
+body{background:#0e0e0e;color:#fff;}
+a{text-decoration:none;color:inherit;}
+button{cursor:pointer;}
+:root{--gold:#ffd966;--dark:#111;--light:#fff;--gray:#bbb;}
+.navbar{display:flex;justify-content:space-between;align-items:center;background:var(--dark);padding:15px 50px;position:fixed;top:0;width:100%;z-index:1000;}
+.navbar .logo{font-weight:800;font-size:1.5rem;color:var(--gold);}
+.navbar nav a{margin-left:20px;font-weight:600;color:var(--light);transition:0.3s;}
+.navbar nav a:hover, .navbar nav a.active{color:var(--gold);}
+section{width:100%;min-height:100vh;display:none;justify-content:center;align-items:flex-start;text-align:center;position:relative;padding-top:100px;transition:all 0.6s ease;}
+section.active{display:flex;flex-direction:column;align-items:center;animation:fadeIn 0.8s ease forwards;}
+.hero{background:linear-gradient(to bottom,rgba(0,0,0,0.7),rgba(0,0,0,0.9)),url('https://images.unsplash.com/photo-1505691938895-1758d7feb511') center/cover no-repeat;flex-direction:column;}
+.hero h1{font-size:3rem;color:var(--gold);margin-bottom:20px;}
+.hero p{font-size:1.3rem;margin-bottom:25px;color:#ddd;}
+.cta-btn{background:var(--gold);border:none;padding:15px 40px;border-radius:30px;font-weight:700;color:#111;transition:0.3s;}
+.cta-btn:hover{background:#fff;color:#000;transform:scale(1.05);}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px;margin-top:30px;width:90%;max-width:1200px;}
+.card{background:#1a1a1a;border-radius:20px;overflow:hidden;transition:all 0.4s ease;box-shadow:0 0 15px rgba(255,215,0,0.05);position:relative;}
+.card:hover{transform:translateY(-10px);box-shadow:0 0 25px rgba(255,215,0,0.2);}
+.card img{width:100%;height:220px;object-fit:cover;}
+.card-info{padding:20px;text-align:right;}
+.card-info h3{color:var(--gold);margin-bottom:10px;font-size:1.3rem;}
+.card-info p{color:#ccc;font-size:1rem;}
+.card-info button{margin-top:10px;background:var(--gold);border:none;padding:8px 20px;border-radius:20px;font-weight:700;color:#111;cursor:pointer;transition:0.3s;}
+.card-info button:hover{background:#f1c232;}
+.properties-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:25px;width:90%;max-width:1200px;margin:20px auto;}
+.property-card{background:#1a1a1a;border-radius:15px;overflow:hidden;transition:0.4s ease;position:relative;}
+.property-card:hover{transform:translateY(-5px);box-shadow:0 10px 20px rgba(255,215,0,0.2);}
+.property-card img{width:100%;height:220px;object-fit:cover;}
+.property-body{padding:20px;text-align:right;}
+.property-body h3{color:var(--gold);margin-bottom:10px;}
+.property-body p{color:#ccc;margin-bottom:8px;}
+.price{color:var(--gold);font-weight:700;}
+form{display:flex;flex-direction:column;gap:15px;max-width:500px;margin:0 auto;}
+input, select, textarea{padding:12px 15px;border-radius:10px;border:none;outline:none;font-size:1rem;}
+textarea{resize:none;}
+.btn-gold{background:var(--gold);color:#111;padding:12px 20px;border-radius:10px;border:none;font-weight:700;transition:0.3s;}
+.btn-gold:hover{background:#f1c232;}
+.filter-bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px;}
+.filter-bar input, .filter-bar select{flex:1;padding:10px 15px;border-radius:10px;border:none;outline:none;font-size:1rem;}
+.faq{max-width:800px;margin:0 auto;}
+.faq h3{color:var(--gold);cursor:pointer;padding:10px;background:#1a1a1a;border-radius:10px;margin-bottom:5px;}
+.faq p{background:#111;padding:10px;border-radius:10px;margin-bottom:10px;display:none;}
+.details-content{display:flex;flex-direction:column;align-items:center;max-width:900px;margin:0 auto;padding:20px;}
+.details-content img{width:100%;max-width:600px;border-radius:20px;margin-bottom:20px;object-fit:cover;}
+.details-content h2{color:var(--gold);margin-bottom:10px;font-size:2rem;}
+.details-content p{color:#ccc;margin-bottom:10px;font-size:1.1rem;}
+.back-btn{background:var(--gold);border:none;padding:10px 25px;border-radius:20px;color:#111;font-weight:700;margin-top:20px;cursor:pointer;transition:0.3s;}
+.back-btn:hover{background:#f1c232;}
+.contact-about{display:flex;flex-wrap:wrap;gap:30px;justify-content:center;align-items:flex-start;margin-top:30px;}
+.contact-about > div{flex:1;min-width:300px;max-width:450px;}
+.footer{background:var(--dark);color:var(--light);text-align:center;padding:20px;font-size:0.9rem;position:relative;bottom:0;width:100%;}
+.admin-card{background:#1a1a1a;color:#ccc;padding:10px;border-radius:10px;margin-bottom:10px;text-align:right;display:flex;justify-content:space-between;align-items:center;}
+.admin-card div{text-align:right;}
+.admin-card button{margin-left:5px;background:#ffd966;border:none;color:#111;padding:5px 10px;border-radius:5px;cursor:pointer;}
+.admin-card button.delete{background:#ff4c4c;color:#fff;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+@media(max-width:768px){.hero h1{font-size:2rem;}.hero p{font-size:1rem;}.details-content h2{font-size:1.5rem;}}
+</style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="logo">عقاري <span>بلس</span></div>
+  <nav>
+    <a href="#" class="active" onclick="showSection('home')">الرئيسية</a>
+    <a href="#" onclick="showSection('sale')">عقارات للبيع</a>
+    <a href="#" onclick="showSection('rent')">عقارات للإيجار</a>
+    <a href="#" onclick="showSection('admin')">لوحة الأدمن</a>
+    <a href="#" onclick="showSection('faq')">الأسئلة الشائعة</a>
+    <a href="#" onclick="showSection('contact')">تواصل معنا</a>
+  </nav>
+</header>
+
+<section id="home" class="active hero">
+  <div class="hero-content">
+    <h1>أفضل العقارات بين يديك</h1>
+    <p>اكتشف منازل للبيع والإيجار بأفضل الأسعار.</p>
+    <button class="cta-btn" onclick="showSection('sale')">استعرض العقارات</button>
+    <div class="cards" id="featured-cards"></div>
+  </div>
+</section>
+
+<section id="sale">
+  <h2>عقارات للبيع</h2>
+  <div class="filter-bar">
+    <input type="text" id="searchSale" placeholder="ابحث بالعنوان أو الموقع">
+    <select id="priceFilterSale">
+      <option value="">الكل حسب السعر</option>
+      <option value="low">الأقل سعراً</option>
+      <option value="high">الأعلى سعراً</option>
+    </select>
+  </div>
+  <div class="properties-grid" id="sale-properties"></div>
+</section>
+
+<section id="rent">
+  <h2>عقارات للإيجار</h2>
+  <div class="filter-bar">
+    <input type="text" id="searchRent" placeholder="ابحث بالعنوان أو الموقع">
+    <select id="priceFilterRent">
+      <option value="">الكل حسب السعر</option>
+      <option value="low">الأقل سعراً</option>
+      <option value="high">الأعلى سعراً</option>
+    </select>
+  </div>
+  <div class="properties-grid" id="rent-properties"></div>
+</section>
+<section id="details">
+  <div class="details-content" style="max-width:1000px;width:90%;margin:0 auto;padding:30px;background:#1a1a1a;border-radius:20px;box-shadow:0 0 25px rgba(255,215,0,0.2);">
+    
+    <!-- صورة العقار -->
+    <img id="details-image" src="" alt="صورة العقار" style="width:100%;border-radius:20px;object-fit:cover;margin-bottom:20px;box-shadow:0 0 20px rgba(0,0,0,0.5);">
+    
+    <!-- معلومات أساسية -->
+    <div style="text-align:right;margin-bottom:20px;">
+      <h2 id="details-title" style="color:var(--gold);margin-bottom:10px;font-size:2.2rem;"></h2>
+      <p style="color:#ccc;font-size:1.1rem;margin-bottom:5px;"><strong>📍 الموقع: </strong><span id="details-location"></span></p>
+      <p style="color:var(--gold);font-weight:700;font-size:1.2rem;margin-bottom:5px;"><strong>💰 السعر: </strong><span id="details-price"></span></p>
+    </div>
+    
+    <!-- وصف العقار -->
+    <p id="details-description" style="color:#ccc;font-size:1rem;line-height:1.6;margin-bottom:20px;"></p>
+    
+    <!-- أزرار تفاعلية -->
+    <div style="display:flex;gap:15px;flex-wrap:wrap;justify-content:center;">
+      <button class="back-btn" onclick="goBack()" style="padding:12px 25px;border-radius:20px;background:var(--gold);color:#111;font-weight:700;transition:0.3s;">العودة</button>
+      <button onclick="shareProperty()" style="padding:12px 25px;border-radius:20px;background:#fff;color:#111;font-weight:700;transition:0.3s;">مشاركة</button>
+      <button onclick="contactCompany()" style="padding:12px 25px;border-radius:20px;background:#ffd966;color:#111;font-weight:700;transition:0.3s;">تواصل معنا</button>
+    </div>
+  </div>
+</section>
+
+<script>
+// دوال الأزرار
+function shareProperty(){
+  alert('يمكنك مشاركة هذا العقار على السوشيال ميديا قريباً!');
+}
+
+function contactCompany(){
+  showSection('contact');
+}
+</script>
+
+
+<section id="admin">
+  <h2>لوحة الأدمن - إدارة العقارات</h2>
+  <form id="add-property-form">
+    <input type="text" id="title" placeholder="عنوان العقار" required>
+    <input type="text" id="location" placeholder="الموقع" required>
+    <input type="number" id="price" placeholder="السعر" required>
+    <select id="type" required>
+      <option value="">اختر النوع</option>
+      <option value="sale">للبيع</option>
+      <option value="rent">للإيجار</option>
+    </select>
+    <input type="file" id="propertyImage" accept="image/*">
+    <textarea id="description" placeholder="وصف العقار"></textarea>
+    <img id="preview" src="" alt="معاينة الصورة" style="width:200px;height:auto;margin-top:10px;">
+    <button type="submit" class="btn-gold">إضافة العقار</button>
+  </form>
+  <h3 style="margin-top:20px;">قائمة العقارات</h3>
+  <div id="admin-list"></div>
+</section>
+
+<section id="faq">
+  <h2>الأسئلة الشائعة</h2>
+  <div class="faq">
+    <h3>كيف يمكنني إضافة عقار للبيع أو للإيجار؟</h3>
+    <p>اذهب إلى لوحة الأدمن وأملأ بيانات العقار واختر النوع والصورة.</p>
+    <h3>هل يمكن تعديل أو حذف العقارات؟</h3>
+    <p>نعم، من خلال لوحة الأدمن يمكنك تعديل أو حذف أي عقار.</p>
+    <h3>كيف يمكن البحث عن عقار معين؟</h3>
+    <p>يمكنك استخدام مربع البحث في صفحة البيع أو الإيجار.</p>
+    <h3>كيف يتم ترتيب العقارات حسب السعر؟</h3>
+    <p>يمكنك استخدام فلتر السعر للأعلى أو الأقل في صفحات البيع والإيجار.</p>
+    <h3>هل يمكن إضافة أكثر من صورة لكل عقار؟</h3>
+    <p>حالياً النظام يدعم صورة واحدة لكل عقار، لكن يمكن تطويره لدعم معرض صور.</p>
+    <h3>هل العقارات محفوظة بعد تحديث الصفحة؟</h3>
+    <p>نعم، يتم حفظ البيانات في المتصفح باستخدام LocalStorage.</p>
+  </div>
+</section>
+<section id="contact">
+  <h2 style="margin-bottom:20px;color:var(--gold);">تواصل معنا</h2>
+  <div class="contact-about" style="background:linear-gradient(135deg,#111,#222);padding:30px;border-radius:20px;gap:40px;flex-wrap:wrap;justify-content:center;align-items:flex-start;">
+    
+    <!-- نموذج التواصل -->
+    <div style="flex:1;min-width:300px;max-width:450px;background:#1a1a1a;padding:25px;border-radius:20px;box-shadow:0 0 20px rgba(255,215,0,0.2);">
+      <h3 style="color:var(--gold);margin-bottom:15px;">أرسل لنا رسالة</h3>
+      <form id="contact-form">
+        <input type="text" id="name" placeholder="الاسم" required style="width:100%;margin-bottom:15px;">
+        <input type="email" id="email" placeholder="البريد الإلكتروني" required style="width:100%;margin-bottom:15px;">
+        <textarea id="message" placeholder="رسالتك" rows="5" required style="width:100%;margin-bottom:15px;"></textarea>
+        <button type="submit" class="btn-gold" style="width:100%;">إرسال الرسالة</button>
+      </form>
+    </div>
+
+    <!-- معلومات الشركة -->
+    <div style="flex:1;min-width:300px;max-width:450px;color:#ccc;text-align:right;background:#1a1a1a;padding:25px;border-radius:20px;box-shadow:0 0 20px rgba(255,215,0,0.2);">
+      <h3 style="color:var(--gold);margin-bottom:15px;">عن شركتنا</h3>
+      <p>شركة عقاري بلس، مقرها في مدينة نصر، تقدم أفضل الخدمات العقارية في مصر.</p>
+      <p style="margin-top:20px;color:var(--gold);font-weight:700;">تابعنا على السوشيال ميديا:</p>
+      <div style="display:flex;gap:15px;margin-top:10px;">
+        <a href="#" style="color:#fff;background:#3b5998;padding:10px;border-radius:10px;transition:0.3s;">فيسبوك</a>
+        <a href="#" style="color:#fff;background:#1da1f2;padding:10px;border-radius:10px;transition:0.3s;">تويتر</a>
+        <a href="#" style="color:#fff;background:#e1306c;padding:10px;border-radius:10px;transition:0.3s;">انستجرام</a>
+        <a href="#" style="color:#fff;background:#0077b5;padding:10px;border-radius:10px;transition:0.3s;">لينكدإن</a>
+      </div>
+      <p style="margin-top:25px;">📍 العنوان: مدينة نصر، القاهرة، مصر</p>
+      <p>📞 الهاتف: 0123456789</p>
+      <p>📧 البريد الإلكتروني: info@aqari-plus.com</p>
+    </div>
+
+  </div>
+</section>
+
+
+<footer class="footer">
+  <p>© 2025 منصة عقاري بلس. جميع الحقوق محفوظة.</p>
+</footer>
+
+<script>
+let properties = JSON.parse(localStorage.getItem('properties')) || [];
+
+function showSection(id){
+  document.querySelectorAll('section').forEach(sec=>sec.style.display='none');
+  document.getElementById(id).style.display='flex';
+  document.querySelectorAll('.navbar nav a').forEach(a=>a.classList.remove('active'));
+  document.querySelector(`.navbar nav a[onclick="showSection('${id}')"]`)?.classList.add('active');
+  renderProperties();
+  renderAdminList();
+}
+
+const input = document.getElementById('propertyImage');
+const preview = document.getElementById('preview');
+input.addEventListener('change', function() {
+  const file = this.files[0];
+  if(file){
+    const reader = new FileReader();
+    reader.onload = function() { preview.src = reader.result; }
+    reader.readAsDataURL(file);
+  }
+});
+
+document.getElementById('add-property-form').addEventListener('submit', e=>{
+  e.preventDefault();
+  const title = document.getElementById('title').value;
+  const location = document.getElementById('location').value;
+  const price = document.getElementById('price').value;
+  const type = document.getElementById('type').value;
+  const description = document.getElementById('description').value;
+  const file = document.getElementById('propertyImage').files[0];
+
+  if(file){
+    const reader = new FileReader();
+    reader.onload = function(){
+      const image = reader.result;
+      properties.push({title, location, price:Number(price), type, image, description});
+      localStorage.setItem('properties', JSON.stringify(properties));
+      e.target.reset();
+      preview.src = '';
+      alert('تم إضافة العقار بنجاح!');
+      showSection(type);
+    }
+    reader.readAsDataURL(file);
+  }else{
+    alert('الرجاء اختيار صورة للعقار');
+  }
+});
+
+function renderProperties(){
+  const saleGrid = document.getElementById('sale-properties');
+  const rentGrid = document.getElementById('rent-properties');
+  const featuredGrid = document.getElementById('featured-cards');
+  if(saleGrid) saleGrid.innerHTML = '';
+  if(rentGrid) rentGrid.innerHTML = '';
+  if(featuredGrid) featuredGrid.innerHTML = '';
+  const saleSearch = document.getElementById('searchSale')?.value.toLowerCase() || '';
+  const rentSearch = document.getElementById('searchRent')?.value.toLowerCase() || '';
+  const salePriceFilter = document.getElementById('priceFilterSale')?.value;
+  const rentPriceFilter = document.getElementById('priceFilterRent')?.value;
+  const filteredSale = properties.filter(p=>p.type==='sale' && (p.title.toLowerCase().includes(saleSearch) || p.location.toLowerCase().includes(saleSearch)));
+  const filteredRent = properties.filter(p=>p.type==='rent' && (p.title.toLowerCase().includes(rentSearch) || p.location.toLowerCase().includes(rentSearch)));
+  if(salePriceFilter==='low') filteredSale.sort((a,b)=>a.price-b.price);
+  if(salePriceFilter==='high') filteredSale.sort((a,b)=>b.price-a.price);
+  if(rentPriceFilter==='low') filteredRent.sort((a,b)=>a.price-b.price);
+  if(rentPriceFilter==='high') filteredRent.sort((a,b)=>b.price-a.price);
+
+  filteredSale.forEach(p=>{
+    const div = document.createElement('div'); div.className='property-card';
+    div.innerHTML=`<img src="${p.image}" alt="${p.title}"><div class="property-body"><h3>${p.title}</h3><p>${p.location}</p><p class="price">${p.price} ج.م</p><button onclick="showDetails('${p.title}')">التفاصيل</button></div>`;
+    saleGrid.appendChild(div);
+  });
+
+  filteredRent.forEach(p=>{
+    const div = document.createElement('div'); div.className='property-card';
+    div.innerHTML=`<img src="${p.image}" alt="${p.title}"><div class="property-body"><h3>${p.title}</h3><p>${p.location}</p><p class="price">${p.price} ج.م</p><button onclick="showDetails('${p.title}')">التفاصيل</button></div>`;
+    rentGrid.appendChild(div);
+  });
+
+  if(featuredGrid) properties.slice(0,4).forEach(p=>{
+    const div = document.createElement('div'); div.className='card';
+    div.innerHTML=`<img src="${p.image}" alt="${p.title}"><div class="card-info"><h3>${p.title}</h3><p>${p.location} - ${p.price} ج.م</p><button onclick="showDetails('${p.title}')">التفاصيل</button></div>`;
+    featuredGrid.appendChild(div);
+  });
+}
+
+function showDetails(title){
+  const property = properties.find(p => p.title === title);
+  if(property){
+    const detailsSection = document.getElementById('details');
+    document.getElementById('details-image').src = property.image || 'https://via.placeholder.com/400x300?text=لا+صورة';
+    document.getElementById('details-title').innerText = property.title;
+    document.getElementById('details-location').innerText = property.location;
+    document.getElementById('details-price').innerText = property.price + ' ج.م';
+    document.getElementById('details-description').innerText = property.description || 'لا يوجد وصف متاح.';
+    document.querySelectorAll('section').forEach(sec => sec.style.display = 'none');
+    detailsSection.style.display = 'flex';
+  }
+}
+
+function goBack(){ showSection('home'); }
+
+function renderAdminList(){
+  const list = document.getElementById('admin-list');
+  if(!list) return;
+  list.innerHTML = '';
+  properties.forEach((p,index)=>{
+    const div = document.createElement('div'); div.className='admin-card';
+    div.innerHTML = `
+      <div>
+        <strong>${p.title}</strong><br>
+        ${p.location} - ${p.price} ج.م
+      </div>
+      <div>
+        <button onclick="editProperty(${index})">تعديل</button>
+        <button class="delete" onclick="deleteProperty(${index})">حذف</button>
+      </div>
+    `;
+    list.appendChild(div);
+  });
+}
+
+function deleteProperty(index){
+  if(confirm('هل أنت متأكد من حذف هذا العقار؟')){
+    properties.splice(index,1);
+    localStorage.setItem('properties', JSON.stringify(properties));
+    renderProperties();
+    renderAdminList();
+  }
+}
+
+function editProperty(index){
+  const p = properties[index];
+  document.getElementById('title').value = p.title;
+  document.getElementById('location').value = p.location;
+  document.getElementById('price').value = p.price;
+  document.getElementById('type').value = p.type;
+  document.getElementById('description').value = p.description;
+  preview.src = p.image;
+  document.getElementById('add-property-form').onsubmit = function(e){
+    e.preventDefault();
+    const title = document.getElementById('title').value;
+    const location = document.getElementById('location').value;
+    const price = document.getElementById('price').value;
+    const type = document.getElementById('type').value;
+    const description = document.getElementById('description').value;
+    const file = document.getElementById('propertyImage').files[0];
+    if(file){
+      const reader = new FileReader();
+      reader.onload = function(){
+        properties[index] = {title, location, price:Number(price), type, image:reader.result, description};
+        localStorage.setItem('properties', JSON.stringify(properties));
+        alert('تم تعديل العقار بنجاح!');
+        e.target.reset();
+        preview.src='';
+        showSection(type);
+        document.getElementById('add-property-form').onsubmit = addPropertyDefault;
+      }
+      reader.readAsDataURL(file);
+    }else{
+      properties[index] = {title, location, price:Number(price), type, image:preview.src, description};
+      localStorage.setItem('properties', JSON.stringify(properties));
+      alert('تم تعديل العقار بنجاح!');
+      e.target.reset();
+      preview.src='';
+      showSection(type);
+      document.getElementById('add-property-form').onsubmit = addPropertyDefault;
+    }
+  }
+}
+
+const addPropertyDefault = document.getElementById('add-property-form').onsubmit;
+
+document.getElementById('searchSale')?.addEventListener('input', renderProperties);
+document.getElementById('searchRent')?.addEventListener('input', renderProperties);
+document.getElementById('priceFilterSale')?.addEventListener('change', renderProperties);
+document.getElementById('priceFilterRent')?.addEventListener('change', renderProperties);
+
+document.querySelectorAll('.faq h3').forEach(q=>{
+  q.addEventListener('click', ()=>{ q.nextElementSibling.style.display=q.nextElementSibling.style.display==='none'?'block':'none'; });
+});
+
+document.getElementById('contact-form').addEventListener('submit', e=>{
+  e.preventDefault();
+  alert('تم إرسال رسالتك بنجاح! شكراً لتواصلك معنا.');
+  e.target.reset();
+});
+
+renderProperties();
+renderAdminList();
+
+
+
+// ---------------------- GSAP Animations ----------------------
+
+// Hero Animation
+gsap.from(".hero h1", {duration:1, y:-50, opacity:0, ease:"power3.out"});
+gsap.from(".hero p", {duration:1, y:20, opacity:0, delay:0.5});
+gsap.from(".cta-btn", {duration:1, scale:0.8, opacity:0, delay:1});
+
+// Featured Cards Animation
+gsap.from(".cards .card", {
+  duration:1,
+  y:30,
+  opacity:0,
+  stagger:0.2,
+  delay:1.2,
+  ease:"power3.out"
+});
+
+// Properties Animation on Scroll
+gsap.utils.toArray(".property-card").forEach(card=>{
+  gsap.from(card, {
+    scrollTrigger:{
+      trigger: card,
+      start: "top 80%",
+      toggleActions: "play none none none"
+    },
+    y:50,
+    opacity:0,
+    duration:0.8,
+    ease:"power3.out"
+  });
+});
+
+// Details Section Animation
+gsap.from(".details-content", {duration:1, y:50, opacity:0, ease:"power3.out"});
+
+// Admin Cards Animation
+gsap.utils.toArray(".admin-card").forEach(card=>{
+  gsap.from(card, {
+    scrollTrigger:{
+      trigger: card,
+      start:"top 90%",
+      toggleActions:"play none none none"
+    },
+    x:-50,
+    opacity:0,
+    duration:0.6,
+    ease:"power3.out"
+  });
+});
+
+// FAQ toggle animation (fade in)
+document.querySelectorAll('.faq h3').forEach(h=>{
+  h.addEventListener('click',()=>{
+    const p = h.nextElementSibling;
+    gsap.to(p, {height: p.style.display==='block'?'0':'auto', opacity: p.style.display==='block'?0:1, duration:0.5, ease:"power3.out"});
+  });
+});
+
+</script>
+</body>
+</html>
